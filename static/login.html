@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connexion — EMS Textile ISO 50001</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div style="margin-bottom: 22px; text-align: center;">
+      <div class="brand-badge" style="display:inline-block; margin-bottom: 10px;">ISO 50001 : 2018</div>
+      <h1 style="font-size: 1.45rem; font-weight: 700;">⚡ EMS Textile Digital Twin</h1>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 4px;">
+        Supervision Énergétique &amp; Jumeau Numérique
+      </p>
+    </div>
+
+    <div id="login-error" class="error-box"></div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label for="username">Nom d'utilisateur</label>
+        <input id="username" name="username" type="text" required autocomplete="username" placeholder="ex: admin" />
+      </div>
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="••••••••" />
+      </div>
+      <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%; padding: 11px;">
+        Se connecter
+      </button>
+    </form>
+
+    <div class="demo-accounts">
+      <div style="font-weight: 600; color: var(--text); margin-bottom: 6px;">Comptes de démonstration :</div>
+      <div>• Admin (complet) : <code>admin</code> / <code>Admin@2026</code></div>
+      <div>• Opérateur (lecture) : <code>operateur</code> / <code>Oper@2026</code></div>
+      <div>• Auditeur (lecture + PDF) : <code>auditeur</code> / <code>Audit@2026</code></div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("login-form");
+    const errBox = document.getElementById("login-error");
+    const btn = document.getElementById("submit-btn");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errBox.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Connexion...";
+
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: document.getElementById("username").value,
+            password: document.getElementById("password").value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errBox.textContent = data.detail || "Identifiants invalides.";
+          errBox.style.display = "block";
+        } else {
+          window.location.href = "/digital-twin";
+        }
+      } catch (err) {
+        errBox.textContent = "Erreur réseau lors de la connexion.";
+        errBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Se connecter";
+      }
+    });
+  </script>
+</body>
+</html>

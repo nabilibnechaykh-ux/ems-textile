@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: ems-textile-digital-twin
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEFAULT_TARIFF_DH
+        value: "1.10"
+      - key: SUBSCRIBED_POWER_KW
+        value: "450"
+      - key: FACTORY_NAME
+        value: "TextiMaroc S.A. — Unité Industrielle ISO 50001"
+      - key: INFLUX_URL
+        value: "http://localhost:8086"
+      - key: INFLUX_ORG
+        value: "textile"
+      - key: INFLUX_BUCKET
+        value: "ems"
+      - key: INFLUX_TOKEN
+        value: "ems-super-token"

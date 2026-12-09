@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capteurs — EMS Textile</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header id="app-navbar" class="navbar"></header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Parc Capteurs &amp; Instrumentation</h1>
+        <p class="page-subtitle">Registre complet (24 capteurs) — Valeurs électriques InfluxDB et capteurs procédés temps réel (actualisation 5 s)</p>
+      </div>
+      <div id="sensors-summary" class="kpi-sub" style="font-size: 0.9rem;"></div>
+    </div>
+
+    <div class="card">
+      <div class="filters-bar">
+        <select id="filter-zone" class="form-control">
+          <option value="">Toutes les zones</option>
+          <option value="tgbt">TGBT</option>
+          <option value="filature">Filature</option>
+          <option value="tissage">Tissage</option>
+          <option value="teinture">Teinture / Finissage</option>
+          <option value="utilites">Utilités</option>
+        </select>
+
+        <select id="filter-type" class="form-control">
+          <option value="">Tous les types</option>
+        </select>
+
+        <input id="filter-search" type="text" class="form-control" placeholder="Rechercher par ID ou nom..." style="min-width: 240px;" />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom du capteur</th>
+              <th>Type</th>
+              <th>Zone</th>
+              <th>Protocole</th>
+              <th>Dernière valeur</th>
+              <th>Unité</th>
+              <th>Source</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody id="sensors-tbody">
+            <tr><td colspan="9" style="text-align:center; color: var(--text-muted);">Chargement des capteurs...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/capteurs.js"></script>
+</body>
+</html>

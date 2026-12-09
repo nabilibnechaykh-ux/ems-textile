@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schéma Unifilaire — EMS Textile</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header id="app-navbar" class="navbar"></header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Schéma Unifilaire Électrique</h1>
+        <p class="page-subtitle">Architecture HTA / BT : Réseau MT 20 kV → Transformateur 630 kVA → TGBT 400 V → 4 Départs UES</p>
+      </div>
+      <a href="/digital-twin" class="btn btn-primary">Ouvrir le Digital Twin animé →</a>
+    </div>
+
+    <div class="card">
+      <div id="unifilaire-svg-container" class="svg-wrapper"></div>
+    </div>
+
+    <div class="kpi-grid" style="margin-top: 18px;">
+      <div class="kpi-card">
+        <div class="kpi-label">Poste Livraison MT</div>
+        <div class="kpi-value" style="font-size: 1.15rem;">20 kV / 50 Hz</div>
+        <div class="kpi-sub">Disjoncteur MT 24 kV — 630 A</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Transformateur</div>
+        <div class="kpi-value" style="font-size: 1.15rem;">630 kVA (Dyn11)</div>
+        <div class="kpi-sub">Puissance souscrite : 450 kW</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Compensation Réactive</div>
+        <div class="kpi-value" style="font-size: 1.15rem;">150 kVAR</div>
+        <div class="kpi-sub">Batterie de condensateurs automatique</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Sous-Comptage (M)</div>
+        <div class="kpi-value" style="font-size: 1.15rem;">5 Analyseurs</div>
+        <div class="kpi-sub">1 Arrivée TGBT + 4 Départs Modbus TCP</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/svg_diagram.js"></script>
+  <script>
+    (async () => {
+      await initNavbar("unifilaire");
+      renderSingleLineSVG("unifilaire-svg-container", { interactive: false });
+      try {
+        const res = await fetch("/api/live");
+        if (res.ok) {
+          const data = await res.json();
+          updateSourceBadge(data.source_mode);
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
